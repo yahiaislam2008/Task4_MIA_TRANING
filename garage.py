@@ -39,7 +39,6 @@ class Garage:
 
     # Search Car
     def search_car(self, value):
-                                        #i did it so i can serach by car number or full name
         # Search by Car Number
         if isinstance(value, int):
 
@@ -68,11 +67,21 @@ class Garage:
         if car_number not in self.cars:
             print("Car not found.")
             return
-
+ 
+        car = self.cars[car_number]
+        print("You are about to retire this car:")
+        car.display_info()
+ 
+        confirm = input("Are you sure? (y/n): ").strip().lower()
+ 
+        if confirm != "y":
+            print("Retire cancelled.")
+            return
+ 
         del self.cars[car_number]
-
+ 
         self.save_data()
-
+ 
         print("Car Retired Successfully!")
 
     # Update Car

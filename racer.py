@@ -22,8 +22,9 @@ class Racer(Car):
             capacity
         )
 
-        self.__races_completed = races_completed
-        self.__laps_completed = laps_completed
+        # i relized that when check in it does not validate the input 
+        self.set_races_completed(races_completed)
+        self.set_laps_completed(laps_completed)
 
     # Getters
     def get_races_completed(self):
@@ -37,13 +38,13 @@ class Racer(Car):
         if races_completed >= 0:
             self.__races_completed = races_completed
         else:
-            print("Number of races cannot be negative.")
+            raise ValueError("Number of races cannot be negative.")
 
     def set_laps_completed(self, laps_completed):
         if laps_completed >= 0:
             self.__laps_completed = laps_completed
         else:
-            print("Number of laps cannot be negative.")
+            raise ValueError("Number of laps cannot be negative.")
 
     # Abstract Methods
     def performance_score(self):

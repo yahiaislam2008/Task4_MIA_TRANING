@@ -12,11 +12,13 @@ class Car(ABC):
                  capacity):
 
         self.__car_number = car_number
-        self.__full_name = full_name
-        self.__team = team
-        self.__age = age
-        self.__speed = speed
-        self.__capacity = capacity
+
+        # i relized that when check in it does not validate the input 
+        self.set_full_name(full_name)
+        self.set_team(team)
+        self.set_age(age)
+        self.set_speed(speed)
+        self.set_capacity(capacity)
 
     # Getters
     def get_car_number(self):
@@ -42,31 +44,31 @@ class Car(ABC):
         if full_name.strip():
             self.__full_name = full_name
         else:
-            print("Name cannot be empty.")
+            raise ValueError("Name cannot be empty.")
 
     def set_team(self, team):
         if team.strip():
             self.__team = team
         else:
-            print("Team cannot be empty.")
+            raise ValueError("Team cannot be empty.")
 
     def set_age(self, age):
         if age > 0:
             self.__age = age
         else:
-            print("Age must be positive.")
+            raise ValueError("Age must be positive.")
 
     def set_speed(self, speed):
         if speed > 0:
             self.__speed = speed
         else:
-            print("Speed must be positive.")
+            raise ValueError("Speed must be positive.")
 
     def set_capacity(self, capacity):
         if capacity > 0:
             self.__capacity = capacity
         else:
-            print("Capacity must be positive.")
+            raise ValueError("Capacity must be positive.")
 
     # Abstract Methods
     @abstractmethod

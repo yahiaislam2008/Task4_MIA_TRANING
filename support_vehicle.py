@@ -22,8 +22,8 @@ class SupportVehicle(Car):
             capacity
         )
 
-        self.__crew_size = crew_size
-        self.__reliability = reliability
+        self.set_crew_size(crew_size)
+        self.set_reliability(reliability)
 
     # Getters
     def get_crew_size(self):
@@ -37,13 +37,13 @@ class SupportVehicle(Car):
         if crew_size >= 0:
             self.__crew_size = crew_size
         else:
-            print("Crew size cannot be negative.")
+            raise ValueError("Crew size cannot be negative.")
 
     def set_reliability(self, reliability):
         if 0 <= reliability <= 100:
             self.__reliability = reliability
         else:
-            print("Reliability must be between 0 and 100.")
+            raise ValueError("Reliability must be between 0 and 100.")
 
     # Abstract Methods
     def performance_score(self):

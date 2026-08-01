@@ -1,0 +1,13 @@
+[
+    {
+        "type": "Racer",
+        "car_number": 1,
+        "full_name": "Lightning McQueen",
+        "age": 7,
+        "team": "Rust-eze",
+        "speed": 60.0,
+        "capacity": 4.0,
+        "races_completed": 10,
+        "laps_completed": 500
+    }
+]
